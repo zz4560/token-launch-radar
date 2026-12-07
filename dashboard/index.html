@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — protocols with no token yet</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Which protocols with <strong>no token yet</strong> would be worth the most <em>if</em> they launched one — ranked from a frozen DefiLlama snapshot.</p>
+    <p class="meta" id="meta-line">Loading snapshot…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="error" class="error" hidden></div>
+
+  <!-- BOARD VIEW -->
+  <section id="board-view">
+    <div class="filters" id="filters">
+      <label>Search
+        <input type="search" id="f-search" placeholder="name or slug…" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="f-category"><option value="">All categories</option></select>
+      </label>
+      <label>Chain
+        <select id="f-chain"><option value="">All chains</option></select>
+      </label>
+      <label>TVL range
+        <select id="f-tvl">
+          <option value="">All TVL</option>
+          <option value="50+">≥ $50M (watchlist size)</option>
+          <option value="10-50">$10M – $50M</option>
+          <option value="5-10">$5M – $10M</option>
+        </select>
+      </label>
+      <label>Token status
+        <select id="f-token">
+          <option value="notoken">No token</option>
+          <option value="hastoken">Has token</option>
+        </select>
+      </label>
+      <label>List
+        <select id="f-scope">
+          <option value="">All rows</option>
+          <option value="watchlist">Watchlist (40)</option>
+          <option value="extended">Extended</option>
+        </select>
+      </label>
+      <button id="f-reset" type="button">Reset</button>
+    </div>
+    <p class="count" id="count-line"></p>
+
+    <div class="table-wrap">
+      <table id="board">
+        <thead>
+          <tr>
+            <th data-sort="rank" class="num sorted">#</th>
+            <th data-sort="name">Protocol</th>
+            <th data-sort="category">Category</th>
+            <th>Chains</th>
+            <th data-sort="tvl_usd" class="num">TVL</th>
+            <th data-sort="change_7d" class="num">7d</th>
+            <th data-sort="implied_value_usd" class="num">Implied value *</th>
+            <th>Farm plan</th>
+          </tr>
+        </thead>
+        <tbody id="board-body"></tbody>
+      </table>
+      <p class="empty" id="empty-state" hidden>No rows match these filters. The board only covers protocols with no token in the snapshot — pick “No token” above to see all rows.</p>
+    </div>
+
+    <p class="footnote">* Implied value is a <strong>model-implied estimate</strong>, not a prediction or a fact: TVL × category-matched market-cap/TVL multiple × (1 − 50% launch haircut). See “How the ranking works” below. Nothing on this page is financial advice.</p>
+
+    <details class="method" id="method-box" open>
+      <summary>How the ranking works</summary>
+      <div class="method-body" id="method-body"></div>
+    </details>
+  </section>
+
+  <!-- DETAIL VIEW -->
+  <section id="detail-view" hidden>
+    <p><a href="#" id="back-link">← Back to board</a></p>
+    <div id="detail-body"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Data: DefiLlama protocols snapshot, frozen <span id="asof"></span>. No live data, no network calls: this page reads only the bundled <code>board.json</code>. Every value is a model-implied estimate. Research, not financial advice — a token launch is not guaranteed for any protocol listed.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
